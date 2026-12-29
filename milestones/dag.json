@@ -1,0 +1,50 @@
+{
+  "task_id": "17036",
+  "sub_id": "#08023",
+  "project": "RoutePulse-Logistics",
+  "estimated_total_hours": 40,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "WAL Storage, Covering Indexes & Batched Wave Commits",
+      "depends_on": [],
+      "estimated_hours": 10,
+      "modules": ["app/storage.py"],
+      "checkpoint": "milestones/checkpoints/test_m1.py",
+      "coupling_note": "Establishes atomic wave commits, UNIQUE(waybill_id), and covering index required by M2/M4."
+    },
+    {
+      "id": "M2",
+      "name": "Exact 2D Spatial Grid Index & Capacity Pool",
+      "depends_on": ["M1"],
+      "estimated_hours": 10,
+      "modules": ["app/geo_index.py", "app/capacity_pool.py"],
+      "checkpoint": "milestones/checkpoints/test_m2.py",
+      "coupling_note": "Consumes M1-deduplicated waybills; exact lower-bound pruning guarantees <1e-6 parity with brute-force oracle while pruning >65% of fleet."
+    },
+    {
+      "id": "M3",
+      "name": "Bounded-Memory Wave Backpressure & Atomic Disk Spillover",
+      "depends_on": ["M2"],
+      "estimated_hours": 10,
+      "modules": ["app/dispatch.py"],
+      "checkpoint": "milestones/checkpoints/test_m3.py",
+      "coupling_note": "Enforces max_memory_waybills and streams overflow segments in FIFO order through M2+M1 so courier load sequence stays identical to non-spilled execution."
+    },
+    {
+      "id": "M4",
+      "name": "Hot/Cold Archive Compaction & Crash-Safe Idempotent Replay",
+      "depends_on": ["M1", "M3"],
+      "estimated_hours": 10,
+      "modules": ["app/storage.py", "app/dispatch.py"],
+      "checkpoint": "milestones/checkpoints/test_m4.py",
+      "coupling_note": "Combines M1 atomic transactions with M3 spillover segments to guarantee zero lost/duplicate waybills across crashes and transparent cold summary queries."
+    }
+  ],
+  "edges": [
+    {"from": "M1", "to": "M2", "reason": "Dedup & batched courier state persistence feed spatial dispatch"},
+    {"from": "M2", "to": "M3", "reason": "FIFO spillover drain must preserve exact M2 sequential load-balance state"},
+    {"from": "M1", "to": "M4", "reason": "Compaction & processed_spills require M1 atomic WAL transactions and covering index"},
+    {"from": "M3", "to": "M4", "reason": "Crash recovery replays M3 atomic spillover segments idempotently"}
+  ]
+}

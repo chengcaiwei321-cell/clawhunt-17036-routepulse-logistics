@@ -1,0 +1,49 @@
+=== CHECKPOINT M1 (solution/reference_app) ===
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu\clawhunt_tasks\task_17036_logistics_harbor
+plugins: anyio-4.12.1
+collecting ... collected 1 item
+
+milestones/checkpoints/test_m1.py::test_checkpoint_m1 PASSED             [100%]
+
+============================== 1 passed in 0.11s ==============================
+
+=== CHECKPOINT M2 (solution/reference_app) ===
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu\clawhunt_tasks\task_17036_logistics_harbor
+plugins: anyio-4.12.1
+collecting ... collected 2 items
+
+milestones/checkpoints/test_m2.py::test_checkpoint_m2_functional PASSED  [ 50%]
+milestones/checkpoints/test_m2.py::test_checkpoint_m2_spatial_index PASSED [100%]
+
+============================== 2 passed in 0.39s ==============================
+
+=== CHECKPOINT M3 (solution/reference_app) ===
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu\clawhunt_tasks\task_17036_logistics_harbor
+plugins: anyio-4.12.1
+collecting ... collected 1 item
+
+milestones/checkpoints/test_m3.py::test_checkpoint_m3 PASSED             [100%]
+
+============================== 1 passed in 0.48s ==============================
+
+=== CHECKPOINT M4 (solution/reference_app) ===
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu\clawhunt_tasks\task_17036_logistics_harbor
+plugins: anyio-4.12.1
+collecting ... collected 2 items
+
+milestones/checkpoints/test_m4.py::test_checkpoint_m4_compaction_and_crash PASSED [ 50%]
+milestones/checkpoints/test_m4.py::test_checkpoint_m4_sla PASSED         [100%]
+
+============================== 2 passed in 0.46s ==============================

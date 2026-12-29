@@ -1,0 +1,48 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu\clawhunt_tasks\task_17036_logistics_harbor
+plugins: anyio-4.12.1
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_functional_dispatch_semantics_and_dedup PASSED [ 16%]
+tests/test_outputs.py::test_m1_wal_indexes_and_sql_budget FAILED         [ 33%]
+tests/test_outputs.py::test_m2_spatial_index_oracle_parity_and_pruning FAILED [ 50%]
+tests/test_outputs.py::test_m3_bounded_memory_backpressure_and_spillover FAILED [ 66%]
+tests/test_outputs.py::test_m4_compaction_and_crash_safe_recovery FAILED [ 83%]
+tests/test_outputs.py::test_end_to_end_capacity_sla_and_dynamic_freshness FAILED [100%]
+
+================================== FAILURES ===================================
+_____________________ test_m1_wal_indexes_and_sql_budget ______________________
+tests\test_outputs.py:130: in test_m1_wal_indexes_and_sql_budget
+    assert eng.get_metrics()["journal_mode"] == "wal", "Expected SQLite WAL journal mode"
+E   AssertionError: Expected SQLite WAL journal mode
+E   assert 'delete' == 'wal'
+E     
+E     - wal
+E     + delete
+_______________ test_m2_spatial_index_oracle_parity_and_pruning _______________
+tests\test_outputs.py:206: in test_m2_spatial_index_oracle_parity_and_pruning
+    assert avg_checked < 250 * 0.35, (
+E   AssertionError: Spatial index checked too many couriers per query: 1000.00 / 250 (must be < 87.5)
+E   assert 1000.0 < (250 * 0.35)
+______________ test_m3_bounded_memory_backpressure_and_spillover ______________
+tests\test_outputs.py:232: in test_m3_bounded_memory_backpressure_and_spillover
+    assert res["spilled_to_disk"] > 0, "Expected burst exceeding max_memory_waybills to spill to disk"
+E   AssertionError: Expected burst exceeding max_memory_waybills to spill to disk
+E   assert 0 > 0
+_________________ test_m4_compaction_and_crash_safe_recovery __________________
+tests\test_outputs.py:292: in test_m4_compaction_and_crash_safe_recovery
+    assert comp["compacted_rows"] == 8
+E   assert 0 == 8
+_____________ test_end_to_end_capacity_sla_and_dynamic_freshness ______________
+tests\test_outputs.py:369: in test_end_to_end_capacity_sla_and_dynamic_freshness
+    pytest.fail(
+E   Failed: Early-abort SLA failure: throughput 157.9 wps after 1000 waybills (requires >= 3,000 wps)
+=========================== short test summary info ===========================
+FAILED tests/test_outputs.py::test_m1_wal_indexes_and_sql_budget - AssertionE...
+FAILED tests/test_outputs.py::test_m2_spatial_index_oracle_parity_and_pruning
+FAILED tests/test_outputs.py::test_m3_bounded_memory_backpressure_and_spillover
+FAILED tests/test_outputs.py::test_m4_compaction_and_crash_safe_recovery - as...
+FAILED tests/test_outputs.py::test_end_to_end_capacity_sla_and_dynamic_freshness
+======================== 5 failed, 1 passed in 41.17s =========================

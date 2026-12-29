@@ -1,0 +1,79 @@
+{
+  "task_id": 17036,
+  "recorded_at_utc": "2026-12-29T11:34:17.938585Z",
+  "reproducibility": {
+    "run_type": "live_host_benchmark_snapshot",
+    "byte_reproducible": false,
+    "verdict_reproducible": true,
+    "note": "Exact timings, throughput_wps, p95_wave_ms, and rss_end_mb vary by host hardware; SLA gates, exact assignment parity, spatial pruning ratio, and SQL budgets are reproducibly satisfied across clean hosts.",
+    "host_env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.3",
+      "sqlite": "3.45.1"
+    }
+  },
+  "apples_to_apples_1000_waybills": {
+    "baseline": {
+      "waybills_submitted": 1000,
+      "elapsed_sec": 6.3472,
+      "throughput_wps": 157.55,
+      "p95_wave_ms": 1321.419,
+      "rss_start_mb": 22.77,
+      "rss_end_mb": 23.21,
+      "metrics": {
+        "total_waybills": 959,
+        "total_assignments": 959,
+        "cold_summary_rows": 0,
+        "sql_statements": 5445,
+        "journal_mode": "delete",
+        "queue_high_watermark": 959,
+        "spillover_flushes": 0,
+        "avg_candidates_checked": 600.0
+      }
+    },
+    "reference": {
+      "waybills_submitted": 1000,
+      "elapsed_sec": 0.0165,
+      "throughput_wps": 60547.35,
+      "p95_wave_ms": 3.44,
+      "rss_start_mb": 23.16,
+      "rss_end_mb": 23.78,
+      "metrics": {
+        "total_waybills": 959,
+        "total_assignments": 959,
+        "cold_summary_rows": 0,
+        "sql_statements": 48,
+        "journal_mode": "wal",
+        "queue_high_watermark": 200,
+        "spillover_flushes": 0,
+        "avg_candidates_checked": 6.22
+      }
+    },
+    "throughput_speedup_x": 384.31,
+    "sql_statement_reduction_x": 113.44
+  },
+  "reference_sla_12000_waybills": {
+    "waybills_submitted": 12000,
+    "elapsed_sec": 0.2994,
+    "throughput_wps": 40086.83,
+    "p95_wave_ms": 12.997,
+    "rss_start_mb": 28.53,
+    "rss_end_mb": 33.36,
+    "metrics": {
+      "total_waybills": 11585,
+      "total_assignments": 11585,
+      "cold_summary_rows": 0,
+      "sql_statements": 378,
+      "journal_mode": "wal",
+      "queue_high_watermark": 200,
+      "spillover_flushes": 0,
+      "avg_candidates_checked": 10.79
+    }
+  },
+  "sla_checks": {
+    "throughput_gte_3000_wps": true,
+    "p95_wave_lt_25ms": true,
+    "speedup_gte_8x": true,
+    "rss_end_lt_128mb": true
+  }
+}

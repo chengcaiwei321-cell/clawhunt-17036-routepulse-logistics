@@ -1,0 +1,186 @@
+{
+  "task_id": 17036,
+  "reproducibility": {
+    "run_type": "live_mutation_test_snapshot",
+    "byte_reproducible": false,
+    "verdict_reproducible": true,
+    "note": "elapsed_ms varies by host hardware; mutant kill/survive verdicts and failed_tests are deterministic on clean runs."
+  },
+  "total_mutants": 15,
+  "killed": 15,
+  "survived": 0,
+  "kill_rate_pct": 100.0,
+  "threshold_pct": 90.0,
+  "passed": true,
+  "mutants": [
+    {
+      "id": "MUT-01",
+      "file": "storage.py",
+      "description": "Revert SQLite journal_mode from WAL back to DELETE",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 2590.7,
+      "failed_tests": [
+        "test_m1_wal_indexes_and_sql_budget"
+      ]
+    },
+    {
+      "id": "MUT-02",
+      "file": "storage.py",
+      "description": "Drop DB-level UNIQUE constraint on waybills.waybill_id",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1857.9,
+      "failed_tests": [
+        "test_m1_wal_indexes_and_sql_budget"
+      ]
+    },
+    {
+      "id": "MUT-03",
+      "file": "storage.py",
+      "description": "Remove composite covering index idx_assign_hub_status_ts_cost",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1759.6,
+      "failed_tests": [
+        "test_m1_wal_indexes_and_sql_budget"
+      ]
+    },
+    {
+      "id": "MUT-04",
+      "file": "storage.py",
+      "description": "Replace batched executemany waybill insert with per-row INSERT loop",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1822.6,
+      "failed_tests": [
+        "test_m1_wal_indexes_and_sql_budget"
+      ]
+    },
+    {
+      "id": "MUT-05",
+      "file": "storage.py",
+      "description": "Skip deleting compacted raw assignments in compact()",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1793.0,
+      "failed_tests": [
+        "test_m4_compaction_and_crash_safe_recovery"
+      ]
+    },
+    {
+      "id": "MUT-06",
+      "file": "storage.py",
+      "description": "Break cold_hub_summaries historical lookup (always return zeros)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1843.1,
+      "failed_tests": [
+        "test_m4_compaction_and_crash_safe_recovery"
+      ]
+    },
+    {
+      "id": "MUT-07",
+      "file": "geo_index.py",
+      "description": "Truncate spatial ring expansion prematurely at ring 1 (misses lower-cost neighbor)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1757.9,
+      "failed_tests": [
+        "test_end_to_end_capacity_sla_and_dynamic_freshness",
+        "test_m2_spatial_index_oracle_parity_and_pruning"
+      ]
+    },
+    {
+      "id": "MUT-08",
+      "file": "geo_index.py",
+      "description": "Disable spatial ring and cell lower-bound pruning (forces scanning full hub grid)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 3304.6,
+      "failed_tests": [
+        "test_end_to_end_capacity_sla_and_dynamic_freshness",
+        "test_m2_spatial_index_oracle_parity_and_pruning"
+      ]
+    },
+    {
+      "id": "MUT-09",
+      "file": "geo_index.py",
+      "description": "Skip SLA deadline feasibility check (assigns impossible deadlines)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1868.9,
+      "failed_tests": [
+        "test_functional_dispatch_semantics_and_dedup"
+      ]
+    },
+    {
+      "id": "MUT-10",
+      "file": "capacity_pool.py",
+      "description": "Disable courier max_parcels limit check (allows parcel overbooking)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1811.4,
+      "failed_tests": [
+        "test_functional_dispatch_semantics_and_dedup"
+      ]
+    },
+    {
+      "id": "MUT-11",
+      "file": "capacity_pool.py",
+      "description": "Disable courier max_weight_kg limit check (allows weight overbooking)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1867.3,
+      "failed_tests": [
+        "test_functional_dispatch_semantics_and_dedup"
+      ]
+    },
+    {
+      "id": "MUT-12",
+      "file": "models.py",
+      "description": "Corrupt load-balance penalty weight in compute_cost_score (2.5 -> 0.0)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1742.3,
+      "failed_tests": [
+        "test_functional_dispatch_semantics_and_dedup"
+      ]
+    },
+    {
+      "id": "MUT-13",
+      "file": "dispatch.py",
+      "description": "Disable disk spillover backpressure under burst exceeding max_memory_waybills",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1520.6,
+      "failed_tests": [
+        "test_m3_bounded_memory_backpressure_and_spillover"
+      ]
+    },
+    {
+      "id": "MUT-14",
+      "file": "dispatch.py",
+      "description": "Skip DB existing-waybill deduplication lookup before dispatching",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1747.6,
+      "failed_tests": [
+        "test_functional_dispatch_semantics_and_dedup",
+        "test_m2_spatial_index_oracle_parity_and_pruning",
+        "test_m4_compaction_and_crash_safe_recovery"
+      ]
+    },
+    {
+      "id": "MUT-15",
+      "file": "dispatch.py",
+      "description": "Disable crash-recovery spillover segment replay in recover_from_crash()",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1785.5,
+      "failed_tests": [
+        "test_m4_compaction_and_crash_safe_recovery"
+      ]
+    }
+  ]
+}
